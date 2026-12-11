@@ -37,6 +37,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .seg button:focus-visible,.jump a:focus-visible,.alt button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--c)}
+.ico{width:20px;height:20px;image-rendering:pixelated;display:inline-block;vertical-align:middle;flex:none}
+th .ico{display:block;margin:0 auto 1px}
+td .ico{margin-right:5px}
 .legend{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;flex:1 1 360px;max-width:560px;font:500 .75rem var(--f-mono);color:var(--muted)}
 .legend .lt{grid-column:1/-1;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase}
 .legend .end{font:600 .78rem var(--f-body);color:var(--ink);white-space:nowrap}
@@ -464,6 +467,9 @@ de:{title:'Schadensrechner',show:'Schaden in der Tabelle zeigen',all:'Auf alle M
  spS:['Keine','Stufe 1 (×1,05)','Stufe 2 (×1,1)','Stufe 3 (×1,3)'],charm:'Kraftamulett (+6)',talon:'Kraftkralle (+9)'}
 };
 
+// Damage-type (great sword, hammer, heavy bowgun), element and ailment icons: 20x20 cells of icon01 in 04/icon_ita.brres (the hunter status icons)
+const ELICON={0:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAcUlEQVR4nN3U3QnAMAgEYHfqCpnFWRzOnVoMGJL+YfWeenAvgfvAlxD9MftD89g5WbAPVRUCDgwBLlgVvGBWEVkaBUPY1loI/Iq9glCM0FgHbYTCxsnMjMMsNp7REuaAoxmM7jB7y2Lk4xmDfU9VBJoDzolivSizHYAAAAAASUVORK5CYII=",1:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAk0lEQVR4nN3U0Q2AIAwE0O7kCszCLAzHTpojOVIJEk775SV8aMKjtFGzv+Qc1neMmeDSAW1DrbVhpZSODgfsg0AAEvPBu1cgUVbKHCnpYM55iap9bFUAJexR31OpSqAEZj2VKuREgcyurwzmhmEjr08Uz7uDmWK+pwO2BB8xrkjMTPjsdjApoZj53kRgHY3874XkAnu4WnB3xXYLAAAAAElFTkSuQmCC",2:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAA3ElEQVR4nNWUbQ3EIAyGZwEtWJgFLMzCWUAcFrCABS5d9pIXSgf/LteEjJXu6ec4jn+UuljNxp8n62ygGKaUKkuMkQH3O/RbUBgKRPZwALCI6Haj7KAM5ognpdAiHz5eO6g8QwgNKNEt00UUVPBjrJdzbhuq0kB9WD7XVb33DSZi1VFFBpikWkq59znnzvFW6gzjlBENA3G2BMKIGzF2HPs3YPPKNWIY7BhqARsMRcYwG79aN/QjcDm4OLegCgiYdBFrMLTGY6pXsFkaL53UQAGMwN2bxJLVHfgb+QKH9NavWO/qfQAAAABJRU5ErkJggg==",3:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAA2klEQVR4nN2UwQnDMAxFtYJW0ApeoYcu4BVyyzkr5No1PECGMWQWFSlRURpDLMihVPDxwfHTVz4I4J9qAQD+UgWAVxQ0GqAQcUmZ15T1nIgMPPbC9MG0g/gxqBwo5G5z5UDr0VWoeEZSgIfNKd0DMwmQABgD0KcAWzDvFAJQTfIwJhInRJX/n7QBl0ugd5cR1YkEYWFYw9IZzmk030Dc2jd23z2yPfAByYk7sNdh9S4tVTkVsjdxsHoFHFvBmGxkp676QP2oAhsIu501oXjeLqFF0KrqFF5Tv1lvJVcT8px9sK4AAAAASUVORK5CYII=",4:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAxElEQVR4nMWTwQ2DMAxFWaEreIWskAMLsEJuObMCK7BCBugUrNAVuoKrb8UtRSBhYolIX19OlCc7jrvuxvX0hPVEgeFeQJ7fDCB7wPoHkQDhHlnmkJIA4YhbgRzHSYBwj7J5XF4ChLcCmUIUmApxC5RTKX9AxFeAGR3VUrfCfu346QbxMJddmArnlkwPs1tnaQLqRf0ye7EJOC0/AMpDRnAF4twE1OkAiIb4lT5FnZrTwKxQfJOtVjDTGOZ66UjNM33P+gBmIBtIkUvcDwAAAABJRU5ErkJggg==",5:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAA7ElEQVR4nL2UsQ2DMBBFvcKtgNjgVqBgAVZIR80KaSlZwQPQZAUmQMosjr7B5GwZgyHKl04YxD3+mQ9K/UtEyii1VCHWB3Uo0zVspldjy7z36ywQanFzxbQ54UKZSfsPyQFKzWjUQ2UhcH8H2KNp6BYYHOPoXOYCLQxjimYLez44GzhHYLg2Yk0r+CzQwtw+iSi5WPUqA+jBmoqcs1CHwBKNJGB4ESLcYwjUAyeBnjNZO05a5iIJ3MLr1kHWQodQvU6QlOcUIU65oPj+fl26ANtR9fVPq03AytuwIMhZqmMwnF8dNfXTzB71p/oAtGEv0qVt5MkAAAAASUVORK5CYII=",6:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAqElEQVR4nO3TzQ2AIAwGUFdgha7gCs7CzbMruIIruAIruAIruEJNm5SAQOTvaBNC4PCg+WCa/nrVqgCQ5mHYrDWOQBnTu8HTIs89qMMuiwz2oAFGtWx7O5rDMmgZeBgbYLSm4a+bQcF8kEYVKMlKq4Jdd0PL7+ciaAKTUIrCYdRvMYcBzMWJxw9bqQijm1ej/PUSmCROh9WhIeb2CanFPg8biTl0JJasBxscHFwC1agZAAAAAElFTkSuQmCC",7:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAyklEQVR4nNWSwQ3DIAxFvQIrIDZgBQ5ZgBW4cWaOrJEVukmlzkJkqyZuBI2b9pB+yQriw+MbAvDPcie9ru4WTMXvh94Y9vARN9WOT54WOuPCGhLVCMj+EzqPYA4XLD6qgcuWdHineFo11lKN7tCHwP7bhC8bsBTA6QhGKa31taQbJ5BQHJOHazTpUJmBMRWGtsI5AcwaoAMwtInLh0Il5+DgMfZqSXolkquVuUWZDMeifVW7XfDW5nmQ1B74tdqj/Ao4iXtT/cjX1gplW7gR6jIjDgAAAABJRU5ErkJggg=="};
+const AILICON={"poison":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAj0lEQVR4nGNgGGDwX5BBEAWDxMg2LJSh/H+aYMf/DqVVYAxig8TIMRTDMBCGiZFjKFbDjAVd4IZCvU++gTBDYV6nioHIYTnwBmKLFGJj+j8axmkoUYbBAhoW6OiG4sCEDcNjKPHhhCuMBo+BBLxMCGO6Dlek4Ep/+HxBUBMhjGEgvpxAjgsZiAwnosOQagAA6BZu5PAYMZsAAAAASUVORK5CYII=","sleep":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAaklEQVR4nGNgoBH4TyQm3sDyuy548cAbiA1TYiCG4VgMI8tAuhlGcqzjNSy0nPRIIiaGUSylioEwPsjFRHkZH8ZiGOURRalhDHgMIzuv4w1XcnISUWFLTCQRZRG1wpUBW1BQxYWUFMBEAwCd/DS4Db++bwAAAABJRU5ErkJggg==","para":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAmUlEQVR4nLWU2w3AIAhFWaFbOXwnMHGFrkCD0QblERuRpD9yOXLVAnAoMgCkjfrUGMMCtu9v9DrREJb7S66AcaoRQS0joi/im5O26bIlzE+5qpCJBaznSevBoJ+lA51h6tmZdhTrXk7a5QUrlhlU2B5ADkxArW7r4sKFCCDVWPZDLav2dy8FTjyb0Icd/uuFDofw8RU+YMPiBZeWKqCLc3c3AAAAAElFTkSuQmCC","stun":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAtklEQVR4nN2U0Q2DMAxEvUJnYQXWyTcrMEtW6ApMUIkVuoJRXB26hIQklJ/W0ikfsZ9ytkHk30Nvhb3Xh/ZAXyLiwjmMIwojEbAKtoQAmubZ5L03AZSqClQ9vigI0HX5gMPZYpuBhzvA8Noa1GBQJnGHcQvSvMhWBshyu/3nUhxIBCmJCg1GwLrVAkxbYadQ9MvUATsFYh9bljgLKwwHX09TpL0SnvqVHwGvBYfrsZkWfnP/I7EBSSEwftHPXloAAAAASUVORK5CYII=","exhaust":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAuElEQVR4nM2T0Q2DMAxEvUJXYAWvwCxegRX45bMrZJZOkGVcJSUUxzGBBKm1dAIi8XQ+OwB/UB4AeCffB0NipCcP8ys+e6AClrSDXqoFHoOC9QA5uDNATS2L3HCcODheQSYsn55QhCAl0Efh/fvtFYyI2DknFM7UmoQ8x+kwxyKsAIXktjYYE5a0/bBOW7WftazaOwJaubU5PLsWtwNj2Ii3AQW4NPUWoLeA2dqcd1dZ7Ov3taLf1BtKT2WTx1CORQAAAABJRU5ErkJggg=="};
 const TRAPICON={"pit": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAAmCAMAAACf4xmcAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAABIUExURQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE2MYFulcRwyImKyemm/gzFZPUZ/VxUmGiM/Kz9yTjhlRQ4ZESpMNFSYaAcMCGiKBJAAAAAIdFJOUwARRDNm7ohVUWytugAAAAd0SU1FB+oLGBUYCuFVzPkAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMTEtMjRUMjE6MjQ6MTArMDA6MDBtMF8hAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTExLTI0VDIxOjI0OjEwKzAwOjAwHG3nnQAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0xMS0yNFQyMToyNDoxMCswMDowMEt4xkIAAAGtSURBVDjLtZTbktwgDER926SNEOJim///05SEvWM8k+QhlX4C1UFSC5th+F8aJ9No63mapnn8BOHUMAznenlws0VX55xboRR5Zhce3IwgBLDKYRgRPRMJJ0wd9uU4A8U4xRJvQFo9fjyxAmz+hWkTO0eMHXYoBuedN4zcDoA4YO6wrEXBBGIMxklFYsHPzkJi9t5zRFSsGYfw+sKmZVlQ12ZzbUWbDg5YlqW53VKK2u4pwoyacjJHCTGlzbCYJUCrqjxVYDtYos7HRwTJ8cJ0GK1qqZZFqc3zuqH0WCVLloDq2Ww71iE9MMTvbDg4GuXoHducpQsV4mLddZfjO3aZyJlZxKYT8cC0VLvRmwKAescyabrSU6uepXzDJNnUu3S+Widyx/J1Oy+1SO4wHad2Il1FIEqPlRau6eAU4+HObXlgzQRQHVct1XaUH5iEdj7ZV5w9bXomyB0LpYjsxu1mJnn2QN1FSikXptMIegqdtIqmpisbGSa50AuiYs60v+/ekmEiOezJtAdrWArS3QK16Lvo4fT3OrFtD3/U3n6Zzt7XJ7WHbf6LPjyG/6ZfMEoyUr/XAMgAAAAASUVORK5CYII=", "shock": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAAmCAMAAACf4xmcAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAABIUExURQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI93mamNtTQrN7aYw8Oj0VtMYYJsiycgKUE2RXVhfWhWbxoVG05BU5yCpw0KDffayRgAAAAIdFJOUwARRDNm7ohVUWytugAAAAd0SU1FB+oLGBUYCuFVzPkAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMTEtMjRUMjE6MjQ6MTArMDA6MDBtMF8hAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTExLTI0VDIxOjI0OjEwKzAwOjAwHG3nnQAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0xMS0yNFQyMToyNDoxMCswMDowMEt4xkIAAAGtSURBVDjLtZTbktwgDER926SNEOJim///05SEvWM8k+QhlX4C1UFSC5th+F8aJ9No63mapnn8BOHUMAznenlws0VX55xboRR5Zhce3IwgBLDKYRgRPRMJJ0wd9uU4A8U4xRJvQFo9fjyxAmz+hWkTO0eMHXYoBuedN4zcDoA4YO6wrEXBBGIMxklFYsHPzkJi9t5zRFSsGYfw+sKmZVlQ12ZzbUWbDg5YlqW53VKK2u4pwoyacjJHCTGlzbCYJUCrqjxVYDtYos7HRwTJ8cJ0GK1qqZZFqc3zuqH0WCVLloDq2Ww71iE9MMTvbDg4GuXoHducpQsV4mLddZfjO3aZyJlZxKYT8cC0VLvRmwKAescyabrSU6uepXzDJNnUu3S+Widyx/J1Oy+1SO4wHad2Il1FIEqPlRau6eAU4+HObXlgzQRQHVct1XaUH5iEdj7ZV5w9bXomyB0LpYjsxu1mJnn2QN1FSikXptMIegqdtIqmpisbGSa50AuiYs60v+/ekmEiOezJtAdrWArS3QK16Lvo4fT3OrFtD3/U3n6Zzt7XJ7WHbf6LPjyG/6ZfMEoyUr/XAMgAAAAASUVORK5CYII="};
 let lang='it';try{const q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('hz-lang');if(q&&LANGS[q])lang=q;else{const n=(navigator.language||'').slice(0,2);if(LANGS[n])lang=n;else lang='en'}}catch(e){}
 let T=I18N[lang];
@@ -486,7 +492,7 @@ const sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAt
 function buildMetric(){
   const g=document.getElementById('metric');g.innerHTML='';g.setAttribute('aria-label',T.colorBy);g.append(el('span',{class:'lbl'},T.colorBy));
   METRICS.forEach(M=>{const b=el('button',{type:'button','aria-pressed':M.k===metric});
-    if(M.c){const d=el('span',{class:'dot'});d.style.setProperty('--c',`var(${M.c})`);b.append(d)}
+    b.append(el('img',{class:'ico',src:ELICON[M.k],alt:''}))
     b.append(M.n);b.onclick=()=>{metric=M.k;try{localStorage.setItem('hz-metric',metric)}catch(e){};
       g.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',i===metric));paintAll();legend()};g.append(b)});
 }
@@ -555,8 +561,8 @@ function paint(m){
   c.querySelectorAll('.zc').forEach(z=>{const i=+z.dataset.i,r=m.rows[i],v=vals(m,r),L=zl(i);
     z.style.setProperty('--zb',heat(L));z.style.setProperty('--zf',`var(--hf${L})`);
     const bk=isBrk(m,r)?brkMark(brkKind(m,r)):'';
-    z.innerHTML=D?`${bk}<span class="zn">${ZL(r.label)}</span><span class="zv">${fmtN(D[i].tot)}</span><span class="zs">${CT().phys} ${fmtN(D[i].p)} · ${CT().el} ${fmtN(D[i].e)}</span>`
-      :`${bk}<span class="zn">${ZL(r.label)}</span><span class="zv">${v[metric]}</span><span class="zs">${T.physL[0]}${v[0]} ${T.physL[1]}${v[1]} ${T.physL[2]}${v[2]}</span>`});
+    z.innerHTML=D?`<span class="zn">${bk}${ZL(r.label)}</span><span class="zv">${fmtN(D[i].tot)}</span><span class="zs">${CT().phys} ${fmtN(D[i].p)} · ${CT().el} ${fmtN(D[i].e)}</span>`
+      :`<span class="zn">${bk}${ZL(r.label)}</span><span class="zv">${v[metric]}</span><span class="zs">${T.physL[0]}${v[0]} ${T.physL[1]}${v[1]} ${T.physL[2]}${v[2]}</span>`});
   paintArt(m);
   const th=c.querySelector('.tbl thead');th.innerHTML=D?calcHead():hzHead();
   const tb=c.querySelector('.tbl tbody');tb.innerHTML='';
@@ -576,7 +582,7 @@ function paint(m){
   const W=c.querySelector('.elist');W.innerHTML='';
   const best=METRICS.slice(3).map(E=>{let bv=-1,bz=[];m.rows.forEach(r=>{const x=vals(m,r)[E.k];if(x>bv){bv=x;bz=[ZL(r.label)]}else if(x===bv)bz.push(ZL(r.label))});return{E,bv,bz}})
     .sort((a,b)=>b.bv-a.bv);
-  best.forEach(({E,bv,bz})=>{const n=el('span',{class:'n'});const d=el('span',{class:'dot'});d.style.setProperty('--c',`var(${E.c})`);n.append(d,E.n);
+  best.forEach(({E,bv,bz})=>{const n=el('span',{class:'n'});n.append(el('img',{class:'ico',src:ELICON[E.k],alt:''}),E.n);
     const s=el('span',{class:'stars','aria-label':T.of4(lvl(bv,0))});s.innerHTML=bv?stars(bv):'<i>★★★★</i>';
     const z=el('span',{class:'z'},bv?`${bv} · ${bz.slice(0,3).join(', ')}${bz.length>3?'…':''}`:T.immune);W.append(n,s,z)});
 }
@@ -590,10 +596,11 @@ function ailTable(m){
   const t=el('div',{class:'tbl'});
   let h='<table><thead><tr>'+T.ailCols.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';
   AILN().forEach(([k,n])=>{const a=m.ail[k];
-    if(!a){h+=`<tr><td>${n}</td><td colspan="5" class="fl">${T.immune}</td></tr>`;return}
+    const ic=`<img class="ico" src="${AILICON[k]}" alt="">`;
+    if(!a){h+=`<tr><td>${ic}${n}</td><td colspan="5" class="fl">${T.immune}</td></tr>`;return}
     let dur=k==='exhaust'?'–':sec(a.dur);
     if(k==='poison'){const ticks=Math.floor((a.dur-1)/a.per)+1;dur=`${sec(a.dur)}<span class="k">${T.poisonDmg(a.dmg*ticks,a.dmg,sec(a.per))}</span>`}
-    h+=`<tr><td>${n}</td><td>${dur}</td><td>${a.lim}${k==='stun'||k==='exhaust'?`<span class="k">${T.rank}</span>`:''}</td><td>+${a.step}</td><td>${a.max}</td><td>−${a.dec_a}/${sec(a.dec_f)}</td></tr>`});
+    h+=`<tr><td>${ic}${n}</td><td>${dur}</td><td>${a.lim}${k==='stun'||k==='exhaust'?`<span class="k">${T.rank}</span>`:''}</td><td>+${a.step}</td><td>${a.max}</td><td>−${a.dec_a}/${sec(a.dec_f)}</td></tr>`});
   t.innerHTML=h+'</tbody></table>';w.append(t);return w;
 }
 function trapTable(m){
@@ -610,8 +617,8 @@ function trapTable(m){
   for(let n=1;n<=N;n++){h+=`<tr><td>${T.ord(n,n===N)}</td>`+cols.map(c=>c.sub.map(([,b],i)=>`<td${i===0?' class="sep"':''}>${secN(at(b,c.S,n))}</td>`).join('')).join('')+'</tr>'}
   const t=el('div',{class:'tbl'});t.innerHTML=h+'</tbody></table>';w.append(t);return w;
 }
-function hzHead(){return `<tr><th>${T.zone}</th>${METRICS.slice(0,3).map(E=>`<th title="${E.n}">${E.a}</th>`).join('')}${METRICS.slice(3).map((E,i)=>`<th${i===0?' class="sep"':''} title="${E.n}"><span class="dot" style="--c:var(${E.c})"></span>${E.a}</th>`).join('')}<th class="sep">${T.ko}</th></tr>`}
-function calcHead(){const C=CT();return `<tr><th>${T.zone}</th><th>${C.phys}</th><th class="sep">${C.el}</th><th class="sep" title="${C.avg}">${C.total}</th><th class="sep">${T.ko}</th></tr>`}
+function hzHead(){return `<tr><th>${T.zone}</th>${METRICS.slice(0,3).map(E=>`<th title="${E.n}"><img class="ico" src="${ELICON[E.k]}" alt="">${E.a}</th>`).join('')}${METRICS.slice(3).map((E,i)=>`<th${i===0?' class="sep"':''} title="${E.n}"><img class="ico" src="${ELICON[E.k]}" alt="">${E.a}</th>`).join('')}<th class="sep" title="${T.ko}"><img class="ico" src="${AILICON.stun}" alt="">${T.ko}</th></tr>`}
+function calcHead(){const C=CT();return `<tr><th>${T.zone}</th><th>${C.phys}</th><th class="sep">${C.el}</th><th class="sep" title="${C.avg}">${C.total}</th><th class="sep" title="${T.ko}"><img class="ico" src="${AILICON.stun}" alt="">${T.ko}</th></tr>`}
 /* ---- damage calculator (formula from hit_damage_em / pl_act.cpp, see calc-data.js) ---- */
 const CT=()=>CALC_I18N[lang];
 const CDEF={mode:'blade',gatk:120,gaff:0,am:0,rf:0,band:0,nu:false,pu:false,peu:false,bomb:false,on:false,w:'gs',mv:0,atk:480,sh:3,aff:0,el:0,ev:0,atkS:0,ce:3,elS:0,hpS:0,fort:0,draw:false,charm:false,talon:false,extra:0,sp:0,ph:0,q:1,sleep:false,trap:false};
