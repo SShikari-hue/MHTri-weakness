@@ -698,9 +698,9 @@ function calcPanel(m){
   const fs=(lg,...ch)=>{const f=el('fieldset');f.append(el('legend',{},lg),...ch);return f};
   const tgl=el('button',{type:'button',class:'ctoggle','aria-expanded':'true'},C.title);
   const setOpen=o=>{P.classList.toggle('closed',!o);tgl.setAttribute('aria-expanded',String(o))};
-  let shut={};try{shut=JSON.parse(localStorage.getItem('hz-calc-closed'))||{}}catch(e){}
-  setOpen(!shut[m.id]);
-  tgl.onclick=()=>{const o=P.classList.contains('closed');setOpen(o);if(o)delete shut[m.id];else shut[m.id]=1;try{localStorage.setItem('hz-calc-closed',JSON.stringify(shut))}catch(e){}};
+  let open={};try{open=JSON.parse(localStorage.getItem('hz-calc-open'))||{}}catch(e){}
+  setOpen(!!open[m.id]);
+  tgl.onclick=()=>{const o=P.classList.contains('closed');setOpen(o);if(o)open[m.id]=1;else delete open[m.id];try{localStorage.setItem('hz-calc-open',JSON.stringify(open))}catch(e){}};
   P.append(el('h3',{},tgl));
   const tg=el('div',{class:'tg'});tg.append(ck('on',C.show),ck('shared',C.all));
   const md=el('div',{class:'mode',role:'radiogroup','aria-label':C.weapon});
