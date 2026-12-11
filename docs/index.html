@@ -173,7 +173,8 @@ it:{doc:'Hitzone di Monster Hunter Tri',title:'Hitzone di Monster Hunter Tri',la
  stun:'Stordimento',exhaust:'Sfinimento',poisonDmg:(t,d,p)=>`${t} danni (${d} ogni ${p})`,rank:'× rango',
  trapH:'Durata trappole (secondi)',trapNone:'Nessuna tabella delle trappole nei dati: non si può catturare.',pit:'Fossa',shock:'Shock',
  normal:'Normale',rage:'Furia',tired:'Sfinito',capture:'Cattura',ord:(n,last)=>`${n}ª${last?'+':''}`,
- hp:'HP base',zones:'Zone',hitbox:'Hitbox',artAria:n=>`Disegno di ${n} con le zone colorate`,
+ hp:'HP base',hpLR:'HP basso rango',hpHR:'HP alto rango',hpQ:'HP in missione',hpVil:'Villaggio',hpCity:'Città',
+ footHp:'<p><b>HP per rango.</b> Minimo e massimo fra tutte le quest del rango (basso rango = villaggio + città, passa sopra per il dettaglio). Ogni quest assegna al mostro un livello (<code>quest00/01.bin</code>, record +0x314) che il gioco varia a caso di ±1 o ±2; gli HP sono gli HP base per il moltiplicatore di quel livello nella tabella <code>em_nando_tbl</code> di <code>em_data.rso</code> (Ceadeus, Alatreon e Jhen Mohran hanno tabelle proprie). Escluse le quest dell\'Arena e i mostri intrusi.</p>',brk:'Parte rompibile',zones:'Zone',hitbox:'Hitbox',artAria:n=>`Disegno di ${n} con le zone colorate`,
  hbMap:'Mappa delle hitbox',side:'Di lato',top:'Dall\'alto',viewAria:(n,v)=>`${n}, vista ${v==='side'?'laterale':'dall\'alto'}`,state:'Stato',
  foot:`<p><b>Come leggere i numeri.</b> Ogni valore è la percentuale di danno che la zona subisce: 100 = danno pieno. Per taglio, impatto e proiettili, da 45 in su è un punto debole. Per gli elementi conta già 20, e 30 o più è una debolezza netta. KO indica le zone che accumulano stordimento con i colpi d'impatto.</p>
 <p><b>Stati e trappole.</b> Il gioco gira a 30 fotogrammi al secondo, quindi 30 frame = 1 s. La soglia è l'accumulo che fa scattare lo stato: dopo ogni volta sale del valore indicato fino al massimo. Se non colpisci, l'accumulo cala nel tempo (colonna «Calo»). Le soglie di stordimento e sfinimento vengono poi moltiplicate dal rango della quest. Le trappole durano un po' meno a ogni cattura: la fossa 10 s in meno per volta (minimo 8 s), lo shock 5 s in meno (minimo 5 s). Con il mostro sfinito durano di più, in furia si usa una colonna a parte.</p>
@@ -189,7 +190,8 @@ en:{doc:'Monster Hunter Tri Hitzones',title:'Monster Hunter Tri Hitzones',lang:'
  stun:'Stun',exhaust:'Exhaust',poisonDmg:(t,d,p)=>`${t} damage (${d} every ${p})`,rank:'× rank',
  trapH:'Trap duration (seconds)',trapNone:'No trap table in the data: it cannot be captured.',pit:'Pitfall',shock:'Shock',
  normal:'Normal',rage:'Enraged',tired:'Exhausted',capture:'Capture',ord:(n,last)=>`#${n}${last?'+':''}`,
- hp:'Base HP',zones:'Zones',hitbox:'Hitboxes',artAria:n=>`Drawing of ${n} with colored zones`,
+ hp:'Base HP',hpLR:'Low Rank HP',hpHR:'High Rank HP',hpQ:'Quest HP',hpVil:'Village',hpCity:'City',
+ footHp:'<p><b>HP by rank.</b> Minimum and maximum across every quest of that rank (low rank = village + city, hover for the split). Each quest gives the monster a level (<code>quest00/01.bin</code>, record +0x314) that the game randomly shifts by ±1 or ±2; HP is base HP times that level\'s multiplier in the <code>em_nando_tbl</code> table of <code>em_data.rso</code> (Ceadeus, Alatreon and Jhen Mohran have their own tables). Arena quests and intruding monsters are not included.</p>',brk:'Breakable part',zones:'Zones',hitbox:'Hitboxes',artAria:n=>`Drawing of ${n} with colored zones`,
  hbMap:'Hitbox map',side:'Side',top:'Top',viewAria:(n,v)=>`${n}, ${v==='side'?'side':'top'} view`,state:'State',
  foot:`<p><b>Reading the numbers.</b> Each value is the percentage of damage the zone takes: 100 = full damage. For cut, impact and shot, 45 or more is a weak spot. For elements 20 already matters, and 30 or more is a clear weakness. KO marks the zones that build up stun from impact hits.</p>
 <p><b>Ailments and traps.</b> The game runs at 30 frames per second, so 30 frames = 1 s. The threshold is the buildup that triggers the ailment: after each time it rises by the listed amount up to the maximum. If you stop hitting, the buildup decays over time («Decay» column). Stun and exhaust thresholds are then multiplied by the quest rank. Traps last a little less after each capture attempt: pitfall 10 s less each time (minimum 8 s), shock 5 s less (minimum 5 s). They last longer on an exhausted monster; enraged uses a separate column.</p>
@@ -205,7 +207,8 @@ fr:{doc:'Zones de dégâts de Monster Hunter Tri',title:'Zones de dégâts de Mo
  stun:'Étourdissement',exhaust:'Épuisement',poisonDmg:(t,d,p)=>`${t} dégâts (${d} toutes les ${p})`,rank:'× rang',
  trapH:'Durée des pièges (secondes)',trapNone:'Aucune table de pièges dans les données : il ne peut pas être capturé.',pit:'Fosse',shock:'Choc',
  normal:'Normal',rage:'Enragé',tired:'Épuisé',capture:'Capture',ord:(n,last)=>`${n}${n===1?'re':'e'}${last?'+':''}`,
- hp:'PV de base',zones:'Zones',hitbox:'Hitbox',artAria:n=>`Dessin de ${n} avec les zones colorées`,
+ hp:'PV de base',hpLR:'PV rang inférieur',hpHR:'PV rang supérieur',hpQ:'PV en quête',hpVil:'Village',hpCity:'Ville',
+ footHp:'<p><b>PV par rang.</b> Minimum et maximum sur toutes les quêtes du rang (rang inférieur = village + ville, survolez pour le détail). Chaque quête donne au monstre un niveau (<code>quest00/01.bin</code>, enregistrement +0x314) que le jeu décale au hasard de ±1 ou ±2 ; les PV sont les PV de base multipliés par le coefficient de ce niveau dans la table <code>em_nando_tbl</code> de <code>em_data.rso</code> (Ceadeus, Alatreon et Jhen Mohran ont leurs propres tables). Quêtes d\'arène et monstres intrus exclus.</p>',brk:'Partie destructible',zones:'Zones',hitbox:'Hitbox',artAria:n=>`Dessin de ${n} avec les zones colorées`,
  hbMap:'Carte des hitbox',side:'De côté',top:'De dessus',viewAria:(n,v)=>`${n}, vue ${v==='side'?'de côté':'de dessus'}`,state:'État',
  foot:`<p><b>Lire les chiffres.</b> Chaque valeur est le pourcentage de dégâts subis par la zone : 100 = dégâts complets. Pour tranchant, contondant et tir, 45 ou plus est un point faible. Pour les éléments, 20 compte déjà, et 30 ou plus est une nette faiblesse. KO indique les zones qui accumulent l'étourdissement avec les coups contondants.</p>
 <p><b>Altérations et pièges.</b> Le jeu tourne à 30 images par seconde, donc 30 frames = 1 s. Le seuil est l'accumulation qui déclenche l'altération : après chaque fois, il augmente de la valeur indiquée jusqu'au maximum. Si vous ne frappez plus, l'accumulation baisse avec le temps (colonne « Baisse »). Les seuils d'étourdissement et d'épuisement sont ensuite multipliés par le rang de la quête. Les pièges durent un peu moins à chaque capture : la fosse 10 s de moins à chaque fois (minimum 8 s), le choc 5 s de moins (minimum 5 s). Ils durent plus longtemps sur un monstre épuisé ; en rage, une colonne à part s'applique.</p>
@@ -221,7 +224,8 @@ es:{doc:'Zonas de impacto de Monster Hunter Tri',title:'Zonas de impacto de Mons
  stun:'Aturdimiento',exhaust:'Agotamiento',poisonDmg:(t,d,p)=>`${t} de daño (${d} cada ${p})`,rank:'× rango',
  trapH:'Duración de trampas (segundos)',trapNone:'No hay tabla de trampas en los datos: no se puede capturar.',pit:'Escollo',shock:'Choque',
  normal:'Normal',rage:'Furia',tired:'Agotado',capture:'Captura',ord:(n,last)=>`${n}.ª${last?'+':''}`,
- hp:'PV base',zones:'Zonas',hitbox:'Hitbox',artAria:n=>`Dibujo de ${n} con las zonas coloreadas`,
+ hp:'PV base',hpLR:'PV rango bajo',hpHR:'PV rango alto',hpQ:'PV en misión',hpVil:'Aldea',hpCity:'Ciudad',
+ footHp:'<p><b>PV por rango.</b> Mínimo y máximo entre todas las misiones del rango (rango bajo = aldea + ciudad, pasa el ratón para el detalle). Cada misión da al monstruo un nivel (<code>quest00/01.bin</code>, registro +0x314) que el juego desplaza al azar ±1 o ±2; los PV son los PV base por el multiplicador de ese nivel en la tabla <code>em_nando_tbl</code> de <code>em_data.rso</code> (Ceadeus, Alatreon y Jhen Mohran tienen tablas propias). No se incluyen las misiones de la Arena ni los monstruos intrusos.</p>',brk:'Parte rompible',zones:'Zonas',hitbox:'Hitbox',artAria:n=>`Dibujo de ${n} con las zonas coloreadas`,
  hbMap:'Mapa de hitbox',side:'De lado',top:'Desde arriba',viewAria:(n,v)=>`${n}, vista ${v==='side'?'lateral':'superior'}`,state:'Estado',
  foot:`<p><b>Cómo leer los números.</b> Cada valor es el porcentaje de daño que recibe la zona: 100 = daño completo. Para corte, impacto y disparo, 45 o más es un punto débil. Para los elementos ya cuenta 20, y 30 o más es una debilidad clara. KO indica las zonas que acumulan aturdimiento con golpes de impacto.</p>
 <p><b>Estados y trampas.</b> El juego funciona a 30 fotogramas por segundo, así que 30 frames = 1 s. El umbral es la acumulación que activa el estado: después de cada vez sube el valor indicado hasta el máximo. Si dejas de golpear, la acumulación baja con el tiempo (columna «Descenso»). Los umbrales de aturdimiento y agotamiento se multiplican luego por el rango de la misión. Las trampas duran algo menos en cada captura: el escollo 10 s menos cada vez (mínimo 8 s), la de choque 5 s menos (mínimo 5 s). Con el monstruo agotado duran más; en furia se usa una columna aparte.</p>
@@ -237,7 +241,8 @@ de:{doc:'Trefferzonen von Monster Hunter Tri',title:'Trefferzonen von Monster Hu
  stun:'Betäubung',exhaust:'Erschöpfung',poisonDmg:(t,d,p)=>`${t} Schaden (${d} alle ${p})`,rank:'× Rang',
  trapH:'Fallendauer (Sekunden)',trapNone:'Keine Fallentabelle in den Daten: Es kann nicht gefangen werden.',pit:'Fallgrube',shock:'Schock',
  normal:'Normal',rage:'Wütend',tired:'Erschöpft',capture:'Fang',ord:(n,last)=>`${n}.${last?'+':''}`,
- hp:'Basis-LP',zones:'Zonen',hitbox:'Hitboxen',artAria:n=>`Zeichnung von ${n} mit farbigen Zonen`,
+ hp:'Basis-LP',hpLR:'LP niedriger Rang',hpHR:'LP hoher Rang',hpQ:'Quest-LP',hpVil:'Dorf',hpCity:'Stadt',
+ footHp:'<p><b>LP nach Rang.</b> Minimum und Maximum über alle Quests des Rangs (niedriger Rang = Dorf + Stadt, für die Aufteilung darüberfahren). Jede Quest gibt dem Monster eine Stufe (<code>quest00/01.bin</code>, Eintrag +0x314), die das Spiel zufällig um ±1 oder ±2 verschiebt; die LP sind die Basis-LP mal dem Faktor dieser Stufe in der Tabelle <code>em_nando_tbl</code> aus <code>em_data.rso</code> (Ceadeus, Alatreon und Jhen Mohran haben eigene Tabellen). Arena-Quests und eindringende Monster sind nicht enthalten.</p>',brk:'Zerstörbarer Teil',zones:'Zonen',hitbox:'Hitboxen',artAria:n=>`Zeichnung von ${n} mit farbigen Zonen`,
  hbMap:'Hitbox-Karte',side:'Seitlich',top:'Von oben',viewAria:(n,v)=>`${n}, Ansicht ${v==='side'?'seitlich':'von oben'}`,state:'Zustand',
  foot:`<p><b>So liest man die Zahlen.</b> Jeder Wert ist der Prozentsatz des Schadens, den die Zone nimmt: 100 = voller Schaden. Bei Schnitt, Stumpf und Schuss ist ab 45 eine Schwachstelle. Bei Elementen zählt schon 20, ab 30 ist es eine deutliche Schwäche. KO markiert die Zonen, die durch stumpfe Treffer Betäubung aufbauen.</p>
 <p><b>Status und Fallen.</b> Das Spiel läuft mit 30 Bildern pro Sekunde, also 30 Frames = 1 s. Die Schwelle ist der Aufbau, der den Status auslöst: Nach jedem Mal steigt sie um den angegebenen Wert bis zum Maximum. Triffst du nicht mehr, baut sich der Wert mit der Zeit ab (Spalte „Abbau“). Die Schwellen für Betäubung und Erschöpfung werden dann mit dem Rang der Quest multipliziert. Fallen halten nach jedem Fang etwas kürzer: Fallgrube jedes Mal 10 s weniger (mindestens 8 s), Schockfalle 5 s weniger (mindestens 5 s). Bei einem erschöpften Monster halten sie länger; bei Wut gilt eine eigene Spalte.</p>
@@ -265,6 +270,32 @@ const ZONES={
 'Zampa destra':['Right leg','Patte droite','Pata derecha','Rechtes Bein'],'Zampa sinistra':['Left leg','Patte gauche','Pata izquierda','Linkes Bein'],
 'Zampe':['Legs','Pattes','Patas','Beine'],'Zampe anteriori':['Forelegs','Pattes avant','Patas delanteras','Vorderbeine'],
 'Zampe posteriori':['Hind legs','Pattes arrière','Patas traseras','Hinterbeine'],'Zanne':['Tusks','Défenses','Colmillos','Stoßzähne']};
+// Quest HP [min,max] by rank, by monster id: lr = all low rank (v = village quest00, c = city low rank quest01), hr = city high rank.
+// From the disc: boss slots of quest00/quest01 (record +0x314: level +4, roll +5), HP = floor(f32(base * hp_scale)) with
+// hp_scale from em_data.rso em_nando_tbl[EnemyData+0x0E][level] (0x1C rows), level rolled ±2 / ±1 (main.dol roll tables).
+// Arena (quest03) and intruders excluded. A missing key = the monster has no quest in that rank (only one value shown).
+const RANKHP={1:{lr:[2025,5625],hr:[5850,7335],v:[2025,3150],c:[3600,5625]},
+ 2:{lr:[2700,6075],hr:[5850,8055],v:[2700,4050],c:[3600,6075]},
+ 3:{lr:[1280,3680],hr:[4736,5216],v:[1280,1920],c:[3359,3680]},
+ 4:{lr:[2025,6075],hr:[7335,7695],v:[2025,2700],c:[5175,6075]},
+ 5:{lr:[2400,5200],hr:[6400,7160],v:[2400,3200],c:[4800,5200]},
+ 6:{lr:[3000,6500],hr:[8000,8550],v:[3000,4000],c:[6000,6500]},
+ 7:{hr:[12078,12078]},
+ 8:{lr:[1600,4800],hr:[5920,6840],v:[1600,2400],c:[4400,4800]},
+ 9:{lr:[2700,5850],hr:[4950,7695],v:[2700,3600],c:[5400,5850]},
+ 12:{lr:[700,2300],hr:[2960,3260],v:[700,1200],c:[2100,2300]},
+ 14:{lr:[1350,3600],hr:[4440,4890],v:[1350,1800],c:[3300,3600]},
+ 15:{lr:[2150,5590],hr:[6880,7697],v:[2150,3870],c:[5160,5590]},
+ 16:{lr:[1520,4370],hr:[5624,6194],v:[1520,2850],c:[3989,4370]},
+ 18:{lr:[2000,5000],hr:[5920,6840],v:[2000,3600],c:[4600,5000]},
+ 19:{lr:[3500,6750],hr:[8000,8550],v:[3500,4500],c:[6500,6750]},
+ 20:{lr:[13500,15000],v:[13500,15000]},
+ 24:{hr:[10000,10000]},
+ 25:{lr:[25900,27750],hr:[37000,37000],c:[25900,27750]}};
+function rankHp(m){const q=RANKHP[m.id]||{},n=v=>v.toLocaleString(LOCALE[lang]),f=g=>g[0]===g[1]?n(g[0]):`${n(g[0])}–${n(g[1])}`;
+  const tip=k=>k==='lr'?[q.v&&`${T.hpVil} ${f(q.v)}`,q.c&&`${T.hpCity} ${f(q.c)}`].filter(Boolean).join(' · '):'';
+  if(!q.lr||!q.hr){const g=q.lr||q.hr;return g?`<span>${T.hpQ} <b>${f(g)}</b></span>`:''} // only in one rank: one range, no rank split
+  return [['lr',T.hpLR],['hr',T.hpHR]].map(([k,l])=>`<span title="${tip(k)}">${l} <b>${f(q[k])}</b></span>`).join('')}
 // Alternate tables, by monster id: [label, description] per language
 const ALT={
  7:{it:['Furia','Tutte le zone in modalità furia (il petto si ammorbidisce).'],en:['Enraged','All zones while enraged (the chest softens).'],fr:['Enragé','Toutes les zones en mode rage (le poitrail s\'attendrit).'],es:['Furia','Todas las zonas en modo furia (el pecho se ablanda).'],de:['Wütend','Alle Zonen im Wutmodus (die Brust wird weicher).']},
@@ -674,7 +705,7 @@ function card(m){
   const c=el('article',{class:'card',id:'m'+m.id});
   const left=el('div');
   const hr=el('div',{class:'headrow'});hr.append(el('img',{class:'crest',src:m.icon,alt:'',width:'48',height:'48'}),el('h2',{},MN(m)));left.append(hr);
-  const meta=el('div',{class:'meta'});meta.innerHTML=`<span>${T.hp} <b>${m.hp.toLocaleString(LOCALE[lang])}</b></span><span>${T.zones} <b>${m.rows.length}</b></span><span>${T.hitbox} <b>${m.shapes.length}</b></span>`;left.append(meta);
+  const meta=el('div',{class:'meta'});meta.innerHTML=`<span>${T.hp} <b>${m.hp.toLocaleString(LOCALE[lang])}</b></span>${rankHp(m)}<span>${T.zones} <b>${m.rows.length}</b></span><span>${T.hitbox} <b>${m.shapes.length}</b></span>`;left.append(meta);
   const cv=el('canvas',{class:'art',width:String(m.sprite.w),height:String(m.sprite.h),role:'img','aria-label':T.artAria(MN(m))});
   left.append(cv);
   cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/r.width*m.sprite.w),y=Math.floor((e.clientY-r.top)/r.height*m.sprite.h);
@@ -707,7 +738,7 @@ document.getElementById('tintOff').onclick=()=>{tint=false;document.getElementBy
 function render(){
   T=I18N[lang];nameMetrics();document.documentElement.lang=lang;document.title=T.doc;
   const $=id=>document.getElementById(id);
-  $('t-title').textContent=T.title;$('t-intro').textContent=T.intro;$('t-lang').textContent=T.lang;$('t-foot').innerHTML=T.foot;
+  $('t-title').textContent=T.title;$('t-intro').textContent=T.intro;$('t-lang').textContent=T.lang;$('t-foot').innerHTML=T.foot;$('t-foot').lastElementChild.insertAdjacentHTML('beforebegin',T.footHp);
   $('tintOn').textContent=T.tintOn;$('tintOff').textContent=T.tintOff;$('tintg').setAttribute('aria-label',T.drawing);J.setAttribute('aria-label',T.monsters);
   buildMetric();legend();J.innerHTML='';G.innerHTML='';
   [...DATA].sort((a,b)=>MN(a).localeCompare(MN(b),LOCALE[lang])).forEach(m=>{J.append(el('a',{href:'#m'+m.id},MN(m)));G.append(card(m))});
