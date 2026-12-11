@@ -54,12 +54,17 @@ td .ico{margin-right:5px}
 .jump a:hover{color:var(--ink)}
 .grid{display:grid;grid-template-columns:1fr;gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;scroll-margin-top:130px}
-@media (min-width:1280px){.card{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 300px}.card .extra{grid-column:1/3}.card .calc{grid-row:1/3;grid-column:3}}
-@media (max-width:1279px){.card .calc{grid-column:1/-1}}
+.card .calc{grid-column:1/-1}
 @media (max-width:860px){.card{grid-template-columns:1fr}}
-.calc{border-left:1px solid var(--line);padding-left:16px;display:flex;flex-direction:column;gap:10px;font-size:.85rem;min-width:0}
-@media (max-width:1279px){.calc{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 18px}.calc h3,.calc .tg,.calc .note{grid-column:1/-1}}
+.calc{border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 18px;align-items:start;font-size:.85rem;min-width:0}
+.calc h3,.calc .note{grid-column:1/-1}
 .calc h3{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+.calc .ctoggle{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.calc .ctoggle::before{content:"▾";font-size:.9rem;transition:transform .15s}
+.calc .ctoggle[aria-expanded="false"]::before{transform:rotate(-90deg)}
+.calc .ctoggle:hover{color:var(--ink)}
+.calc .ctoggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.calc.closed>:not(h3){display:none!important}
 .calc fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0}
 .calc legend{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0;margin-bottom:2px}
 .calc label{display:flex;flex-direction:column;gap:2px;color:var(--muted);min-width:0}
@@ -68,11 +73,22 @@ td .ico{margin-right:5px}
 .calc select:focus-visible,.calc input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .calc .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .calc .tg{display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
-.calc .mode{display:flex;gap:4px}
+.calc .mode{display:flex;flex-direction:column;gap:4px}
+.calc .cstart{display:flex;flex-direction:column;gap:8px;min-width:0}
+@media (min-width:1280px){.calc{grid-template-columns:minmax(140px,.75fr) repeat(4,minmax(0,1fr))}}
+.calc .cside{grid-column:span 2;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;align-content:start;min-width:0}
+.calc .cside .formula{grid-column:1/-1;justify-self:start}
+.calc .cfoot{grid-column:1/-1;display:flex;gap:12px 24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.calc .cnotes{flex:1 1 320px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.calc .formula{flex:0 1 auto;min-width:0;max-width:100%;overflow-x:auto;margin-top:4px}
+.calc .formula h4{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.calc .formula .eq{font:italic 400 .98rem/1.5 "Cambria Math","STIX Two Math","Times New Roman",serif;color:var(--ink);margin:3px 0;white-space:nowrap}
+.calc .formula .eq.big{font-size:1.1rem;margin-top:6px}
+.calc .formula .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.15;font-size:.88em}
+.calc .formula .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 4px}
 .calc .mode button{flex:1;font:600 .85rem var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 8px;border-radius:999px;cursor:pointer}
 .calc .mode button[aria-checked="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .calc .mode button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:1279px){.calc .mode{grid-column:1/-1}}
 .calc .note{color:var(--muted);font-size:.75rem;margin:0}
 .calc input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;margin:0}
 td .lohi{display:block;font-size:.68rem;opacity:.8}
@@ -102,6 +118,9 @@ th .dot{margin-right:3px}
 .weak h3{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .el{display:grid;grid-template-columns:5.5rem 5rem 1fr;gap:2px 10px;align-items:center;font-size:.9rem}
 .el .n{display:flex;align-items:center;gap:6px;font-weight:600}
+.el.elist{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:4px 14px;font-size:.85rem}
+.el .ei{display:flex;align-items:center;gap:6px;min-width:0;cursor:default}
+.el .ei .stars{font-size:.8rem;letter-spacing:0}
 .stars{color:var(--accent);letter-spacing:.08em;font-size:1rem}
 .stars i{font-style:normal;color:var(--line)}
 .el .z{color:var(--muted);font-size:.82rem;min-width:0}
@@ -590,7 +609,8 @@ function paint(m){
     .sort((a,b)=>b.bv-a.bv);
   best.forEach(({E,bv,bz})=>{const n=el('span',{class:'n'});n.append(el('img',{class:'ico',src:ELICON[E.k],alt:''}),E.n);
     const s=el('span',{class:'stars','aria-label':T.of4(lvl(bv,0))});s.innerHTML=bv?stars(bv):'<i>★★★★</i>';
-    const z=el('span',{class:'z'},bv?`${bv} · ${bz.slice(0,3).join(', ')}${bz.length>3?'…':''}`:T.immune);W.append(n,s,z)});
+    const z=el('span',{class:'z'},bv?String(bv):T.immune);
+    const it=el('div',{class:'ei',title:bv?`${E.n} ${bv}: ${bz.join(', ')}`:`${E.n}: ${T.immune}`});it.append(n,s,z);W.append(it)});
 }
 function paintAll(){DATA.forEach(paint)}
 const sec=f=>{const x=f/30;const t=(Number.isInteger(x)?x:x.toFixed(1)).toString();return (lang==='en'?t:t.replace('.',','))+' s'};
@@ -684,6 +704,25 @@ function relLvl(x,D){const mx=Math.max(...D.map(d=>d.tot));if(!mx)return 0;const
 const fmtN=x=>{const r=Math.round(x*10)/10;return (Number.isInteger(r)?String(r):r.toFixed(1)).replace('.',lang==='en'?'.':',')};
 function seqTxt(q){const C=CT();return (q||'').replace(/\{(\w)\}/g,(_,k)=>C.seq[k])}
 function mvLabel(w,mvE){const C=CT();return seqTxt(mvE[4])+' — '+C.mv[mvE[0]]+(mvE[1]?(mvE[0]==='spirit3'?C.hit(mvE[1]):mvE[0]==='spirit'?' '+mvE[1]:C.lv(mvE[1])):'')+' ('+mvE[2]+')'}
+/* The damage formula the calculator applies (calcHit / calcGun), drawn as an equation with a legend. */
+const FX_I18N={
+ it:{t:'Formula del danno',A:'Attacco vero',Atk:'Attacco nel menu',k:'moltiplicatore classe',b:'bonus',m:'moltiplicatori',P:'Danno fisico',MV:'Valore mossa',S:'Acutezza',H:'Zona',E:'Danno elementale',Ev:'Valore elemento',D:'Danno',Q:'Missione',r:'Fuoco rapido',n:'Bonus: amuleto, artiglio, droga, seme/pillola, abilità Attacco. Moltiplicatori: Adrenalina/Eroismo/Inquietudine, poi Rafforzamento. Valore mossa ×1,25 col critico, ×0,75 con affinità negativa. Missione: moltiplicatore della missione, ×3 addormentato, ×1,1 in trappola. ⌊ ⌋ = arrotondato per difetto.'},
+ en:{t:'Damage formula',A:'True attack',Atk:'Menu attack',k:'class multiplier',b:'bonus',m:'multipliers',P:'Raw damage',MV:'Motion value',S:'Sharpness',H:'Zone',E:'Element damage',Ev:'Element value',D:'Damage',Q:'Quest',r:'Rapid fire',n:'Bonus: charm, talon, demondrug, seed/pill, Attack skill. Multipliers: Adrenaline/Heroics/Worrywart, then Fortify. Motion value ×1.25 on a critical, ×0.75 with negative affinity. Quest: quest multiplier, ×3 asleep, ×1.1 trapped. ⌊ ⌋ = rounded down.'},
+ fr:{t:'Formule des dégâts',A:'Attaque réelle',Atk:'Attaque du menu',k:'multiplicateur de classe',b:'bonus',m:'multiplicateurs',P:'Dégâts physiques',MV:'Valeur du mouvement',S:'Tranchant',H:'Zone',E:'Dégâts élémentaires',Ev:'Valeur d\'élément',D:'Dégâts',Q:'Quête',r:'Tir rapide',n:'Bonus : charme, griffe, drogue, graine/pilule, talent Attaque. Multiplicateurs : Adrénaline/Héroïsme/Inquiétude, puis Renforcement. Valeur du mouvement ×1,25 en critique, ×0,75 avec affinité négative. Quête : multiplicateur de la quête, ×3 endormi, ×1,1 piégé. ⌊ ⌋ = arrondi à l\'inférieur.'},
+ es:{t:'Fórmula del daño',A:'Ataque real',Atk:'Ataque del menú',k:'multiplicador de clase',b:'bonus',m:'multiplicadores',P:'Daño físico',MV:'Valor del movimiento',S:'Afilado',H:'Zona',E:'Daño elemental',Ev:'Valor de elemento',D:'Daño',Q:'Misión',r:'Disparo rápido',n:'Bonus: amuleto, garra, droga, semilla/píldora, habilidad Ataque. Multiplicadores: Adrenalina/Heroicidad/Agobiado, luego Fortaleza. Valor del movimiento ×1,25 con crítico, ×0,75 con afinidad negativa. Misión: multiplicador de la misión, ×3 dormido, ×1,1 atrapado. ⌊ ⌋ = redondeado hacia abajo.'},
+ de:{t:'Schadensformel',A:'Wahrer Angriff',Atk:'Menü-Angriff',k:'Klassenmultiplikator',b:'Bonus',m:'Multiplikatoren',P:'Physischer Schaden',MV:'Bewegungswert',S:'Schärfe',H:'Zone',E:'Elementschaden',Ev:'Elementwert',D:'Schaden',Q:'Quest',r:'Schnellfeuer',n:'Bonus: Amulett, Kralle, Dämonenmittel, Samen/Pille, Fähigkeit Angriff. Multiplikatoren: Adrenalin/Heldentum/Pessimist, dann Verstärkung. Bewegungswert ×1,25 bei Krit, ×0,75 bei negativer Affinität. Quest: Quest-Multiplikator, ×3 schlafend, ×1,1 in der Falle. ⌊ ⌋ = abgerundet.'}};
+function formulaHTML(){
+  const F=FX_I18N[lang],w=s=>`<span class="w">${s}</span>`,fr=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+  const A=`<div class="eq">${w(F.A)} = (${fr(w(F.Atk),w(F.k))} + ${w(F.b)}) × ${w(F.m)}</div>`;
+  const D=`<div class="eq big">${w(F.D)} = ⌊ ⌊${w(F.P)} + ${w(F.E)}⌋ × ${w(F.Q)} ⌋</div>`;
+  const blade=`<div class="bladeOnly">${A}
+   <div class="eq">${w(F.P)} = ${w(F.A)} × ${fr(w(F.MV),'100')} × ${w(F.S)} × ${fr(w(F.H),'100')}</div>
+   <div class="eq">${w(F.E)} = ${fr(w(F.Ev),'10')} × ${w(F.S)} × ${fr(w(F.H),'100')}</div>${D}</div>`;
+  const gun=`<div class="gunOnly">${A}
+   <div class="eq">${w(F.P)} = ⌊${fr(`${w(F.MV)} × ${w(F.A)} × ${w(F.r)}`,'100')}⌋ × ${fr(w(F.H),'100')}</div>
+   <div class="eq">${w(F.E)} = ${w(F.Ev)} × ${fr(w(F.H),'100')}</div>${D}</div>`;
+  return `<h4>${F.t}</h4>${blade}${gun}`;
+}
 function calcPanel(m){
   const C=CT(),P=el('aside',{class:'calc','aria-label':C.title});P.dataset.id=m.id;
   const id=k=>`c${m.id}-${k}`;
@@ -691,12 +730,17 @@ function calcPanel(m){
   const num=(k,lab,a={})=>el('label',{},lab,el('input',{type:'number',id:id(k),'data-k':k,...a}));
   const ck=(k,lab)=>el('label',{class:'ck'},el('input',{type:'checkbox',id:id(k),'data-k':k}),lab);
   const fs=(lg,...ch)=>{const f=el('fieldset');f.append(el('legend',{},lg),...ch);return f};
-  P.append(el('h3',{},C.title));
-  const tg=el('div',{class:'tg'});tg.append(ck('on',C.show),ck('shared',C.all));P.append(tg);
+  const tgl=el('button',{type:'button',class:'ctoggle','aria-expanded':'true'},C.title);
+  const setOpen=o=>{P.classList.toggle('closed',!o);tgl.setAttribute('aria-expanded',String(o))};
+  let shut={};try{shut=JSON.parse(localStorage.getItem('hz-calc-closed'))||{}}catch(e){}
+  setOpen(!shut[m.id]);
+  tgl.onclick=()=>{const o=P.classList.contains('closed');setOpen(o);if(o)delete shut[m.id];else shut[m.id]=1;try{localStorage.setItem('hz-calc-closed',JSON.stringify(shut))}catch(e){}};
+  P.append(el('h3',{},tgl));
+  const tg=el('div',{class:'tg'});tg.append(ck('on',C.show),ck('shared',C.all));
   const md=el('div',{class:'mode',role:'radiogroup','aria-label':C.weapon});
   [['blade',C.modeB],['gun',C.modeG]].forEach(([v,t])=>{const b=el('button',{type:'button',role:'radio','data-mode':v},t);
     b.onclick=()=>{const c=cfg(m);c.mode=v;c.on=true;saveCS();(CS.shared?DATA:[m]).forEach(x=>{syncPanel(x);paint(x)})};md.append(b)});
-  P.append(md);
+  P.append(el('div',{class:'cstart'},md,tg));
   const mvSel=el('select',{id:id('mv'),'data-k':'mv'});
   const gf=fs(C.gunW,el('label',{},C.ammo,el('select',{id:id('am'),'data-k':'am'})),
     el('div',{class:'row2'},num('gatk',C.gatk,{min:'1',max:'3000',step:'1'}),num('gaff',C.aff,{min:'-100',max:'100',step:'5'})),
@@ -723,9 +767,12 @@ function calcPanel(m){
     sel('fort',[0,1,2].map(n=>[n,C.faints(n)]),C.fortify),ck('draw',C.draw),ck('awk',C.awaken),ck('sh1',C.sharpUp),
     ...[['nu',51],['pu',52],['peu',53],['bomb',67]].map(([k,i])=>{const l=ck(k,CALC.gun.skills[i][lang]);l.classList.add('gunOnly');return l})));
   P.querySelector('[data-k="draw"]').closest('label').classList.add('bladeOnly');
-  P.append(fs(C.items,ck('charm',C.charm),ck('talon',C.talon),sel('drug',C.drugS.map((x,i)=>[i,x]),C.drugL),sel('seed',C.seedS.map((x,i)=>[i,x]),C.seedL)));
-  P.append(fs(C.monster,num('q',C.questRate,{min:'0.1',max:'5',step:'0.05'}),ck('sleep',C.sleep),ck('trap',C.trap)));
-  P.append(el('p',{class:'note bladeOnly'},C.keys),el('p',{class:'note bladeOnly'},C.note),el('p',{class:'note gunOnly'},C.noteGun));
+  const side=el('div',{class:'cside'});P.append(side);
+  side.append(fs(C.items,ck('charm',C.charm),ck('talon',C.talon),sel('drug',C.drugS.map((x,i)=>[i,x]),C.drugL),sel('seed',C.seedS.map((x,i)=>[i,x]),C.seedL)));
+  side.append(fs(C.monster,num('q',C.questRate,{min:'0.1',max:'5',step:'0.05'}),ck('sleep',C.sleep),ck('trap',C.trap)));
+  const fx=el('div',{class:'formula'});fx.innerHTML=formulaHTML();
+  const notes=el('div',{class:'cnotes'},el('p',{class:'note bladeOnly'},C.keys),el('p',{class:'note bladeOnly'},C.note),el('p',{class:'note gunOnly'},C.noteGun),el('p',{class:'note fxn'},FX_I18N[lang].n));
+  side.append(fx);P.append(el('div',{class:'cfoot'},notes));
   P.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;
     if(k==='shared'){const cur=cfg(m);CS.shared=e.target.checked;if(CS.shared)CS.g={...cur};else DATA.forEach(x=>CS.per[x.id]={...CS.g});saveCS();DATA.forEach(x=>{syncPanel(x);paint(x)});return}
     const c=cfg(m),t=e.target;
@@ -785,10 +832,6 @@ function card(m){
   const zs=el('div',{class:'zones'});
   m.rows.forEach((r,i)=>{const z=el('div',{class:'zc','data-i':i});z.onpointerenter=()=>focusZone(m.id,i);z.onpointerleave=()=>focusZone(m.id,null);zs.append(z)});
   pr.append(zs);left.append(pr);
-  const det=el('details',{class:'hb'});det.append(el('summary',{},T.hbMap));
-  const vs=el('div',{class:'views'});
-  [['side',T.side],['top',T.top]].forEach(([v,l])=>{const w=el('div',{class:'view'});w.append(el('span',{class:'vl'},l),drawView(m,v));vs.append(w)});
-  det.append(vs);left.append(det);
   const right=el('div',{class:'side'});
   if(m.alt){const AL=ALT[m.id][lang];const a=el('div',{class:'alt'});const g=el('div',{class:'seg',role:'group','aria-label':T.state});
     [T.normal,AL[0]].forEach((t,i)=>{const b=el('button',{type:'button','aria-pressed':i===(altOn[m.id]?1:0)},t);b.onclick=()=>{altOn[m.id]=!!i;g.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));paint(m)};g.append(b)});
@@ -799,7 +842,7 @@ function card(m){
   const w=el('div',{class:'weak'});w.append(el('h3',{},T.weak),el('div',{class:'el elist'}));
   const wt=el('div',{class:'wt'});wt.append(w,trapTable(m));right.append(wt);
   const ex=el('div',{class:'extra'});ex.append(ailTable(m));
-  c.append(left,right,calcPanel(m),ex);return c;
+  c.append(left,right,ex,calcPanel(m));return c;
 }
 const J=document.getElementById('jump'),G=document.getElementById('grid');
 DATA.forEach(m=>{m._px=unrle(m.sprite);loadBase(m).then(()=>paintArt(m))});
