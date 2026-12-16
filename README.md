@@ -13,7 +13,7 @@ Hitzones, elemental weaknesses, status ailments and trap durations for the 18 la
 - **Trap durations** (pitfall and shock) for every capture attempt, normal / enraged / exhausted.
 - **Damage calculator** next to every monster. Switch between Blademaster and Gunner, set weapon, move or ammo and skills, and the zone table shows the damage each part takes instead of the hitzones. One tick applies the same settings to every monster.
   - *Blademaster*: the six melee weapons, each move listed with its Classic Controller input (e.g. `X (hold) → release` for a Great Sword charge, `R → R → R → R` for the Long Sword spirit combo), land and underwater movesets, attack as shown in the menu, sharpness, affinity, element, attack/critical/element skills, Powercharm/Powertalon, spirit gauge and phials.
-  - *Gunner*: bowgun ammo with official names, rapid fire, pellet bands, ammo boost skills, Bombardier and element skills, using the Shot hitzone.
+  - *Gunner*: bowgun ammo with official names, rapid fire, pellet bands, ammo boost skills, Felyne Temper (×1.05; earlier versions mislabelled it Bombardier, which does not change bowgun shots) and element skills, using the Shot hitzone.
   - Monster side: quest multiplier, asleep (×3) and trapped (×1.1).
 - Available in the five languages of the European release: Italian, English, French, Spanish and German. Monster, element and ailment names use the official in-game terms; zone names are unofficial.
 
