@@ -521,7 +521,7 @@ function legend(){
 function unrle(sp){const a=new Uint8Array(sp.w*sp.h);let k=0;for(let i=0;i<sp.rle.length;i+=2){a.fill(sp.rle[i],k,k+sp.rle[i+1]);k+=sp.rle[i+1]}return a}
 const probe=document.createElement('span');probe.style.display='none';document.body.append(probe);
 function rgb(v){probe.style.color=v;return getComputedStyle(probe).color.match(/\d+/g).map(Number)}
-let hlZone={},tint=true;
+let hlZone={},hlPin={},tint=true;
 function loadBase(m){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=m.sprite.w;c.height=m.sprite.h;const x=c.getContext('2d');x.drawImage(im,0,0);m._base=x.getImageData(0,0,c.width,c.height).data;res()};im.src=m.sprite.png})}
 function paintArt(m){
   const c=document.getElementById('m'+m.id),cv=c&&c.querySelector('canvas.art');if(!cv||!m._base)return;
@@ -540,11 +540,13 @@ function paintArt(m){
     /* hidden parts (sprite.under): diagonal stripes in their colour over the part that covers them, faint at rest,
        strong when that part is focused */
     const u=m._un?m._un[i]:255;
-    if(u!==255&&(x+y)%6<3&&(hz===u||(hz==null&&tint))){const C=cols[u]||[128,128,128],a=hz===u?.8:.4;r=r*(1-a)+C[0]*a;g=g*(1-a)+C[1]*a;b=b*(1-a)+C[2]*a}
+    if(u!==255&&(hz===u||(hz==null&&tint))){const C=cols[u]||[128,128,128],st=(x+y)%6<3,a=hz===u?(st?.92:.35):(st?.4:0);r=r*(1-a)+C[0]*a;g=g*(1-a)+C[1]*a;b=b*(1-a)+C[2]*a}
     D[o]=r;D[o+1]=g;D[o+2]=b;D[o+3]=255}
   ctx.putImageData(img,0,0);
 }
+function pinZone(id,z){hlPin[id]=hlPin[id]===z?null:z;focusZone(id,hlPin[id])}
 function focusZone(id,z){
+  if(z==null&&hlPin[id]!=null)z=hlPin[id];
   const c=document.getElementById('m'+id);
   c.querySelector('.tbl tbody').querySelectorAll('tr').forEach((tr,i)=>tr.classList.toggle('on',i===z));
   c.querySelectorAll('.zc').forEach((d,i)=>d.classList.toggle('on',i===z));
@@ -568,12 +570,12 @@ function paint(m){
       const tt=el('td',{class:'c sep'});tt.style.background=heat(relLvl(d.tot,D));tt.style.color=`var(--hf${relLvl(d.tot,D)})`;
       tt.innerHTML=`<b>${fmtN(d.tot)}</b>`+(d.lo!==d.hi?`<span class="lohi">${d.lo}–${d.hi}</span>`:'');tr.append(tt);
       tr.append(el('td',{class:'sep'},vals(m,r)[8]?String(vals(m,r)[8]):'–'));
-      tr.onpointerenter=()=>focusZone(m.id,i);tr.onpointerleave=()=>focusZone(m.id,null);tb.append(tr)});}
+      tr.onpointerenter=e=>{if(e.pointerType==='mouse')focusZone(m.id,i)};tr.onpointerleave=e=>{if(e.pointerType==='mouse')focusZone(m.id,null)};tr.onclick=()=>pinZone(m.id,i);tb.append(tr)});}
   else m.rows.forEach((r,i)=>{const v=vals(m,r);const tr=el('tr');tr.append(zTd(r));
     v.slice(0,8).forEach((x,k)=>{const td=el('td',{class:'c'+(k===3?' sep':'')},String(x));
       if(k===metric)td.style.background=heat(lvl(x,k<3));tr.append(td)});
     tr.append(el('td',{class:'sep'},v[8]?String(v[8]):'–'));
-    tr.onpointerenter=()=>focusZone(m.id,i);tr.onpointerleave=()=>focusZone(m.id,null);tb.append(tr)});
+    tr.onpointerenter=e=>{if(e.pointerType==='mouse')focusZone(m.id,i)};tr.onpointerleave=e=>{if(e.pointerType==='mouse')focusZone(m.id,null)};tr.onclick=()=>pinZone(m.id,i);tb.append(tr)});
   if(!D)th.querySelectorAll('th').forEach((h,k)=>h.style.color=k-1===metric?'var(--ink)':'');
   const W=c.querySelector('.elist');W.innerHTML='';
   const best=METRICS.slice(3).map(E=>{let bv=-1,bz=[];m.rows.forEach(r=>{const x=vals(m,r)[E.k];if(x>bv){bv=x;bz=[ZL(r.label)]}else if(x===bv)bz.push(ZL(r.label))});return{E,bv,bz}})
@@ -797,12 +799,14 @@ function card(m){
   const cv=el('canvas',{class:'art',width:String(m.sprite.w),height:String(m.sprite.h),role:'img','aria-label':T.artAria(MN(m))});
   left.append(cv);
   if(m.sprite.under){const U=m.sprite.under,hs=[...new Set(U.filter((v,k)=>k%2===0&&v!==255))].map(v=>ZL(m.rows[v].label));if(hs.length)left.append(el('p',{class:'hidnote'},T.hidNote(hs.join(', '))))}
-  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/r.width*m.sprite.w),y=Math.floor((e.clientY-r.top)/r.height*m.sprite.h);
-    const v=m._px[y*m.sprite.w+x];focusZone(m.id,v===255||v===undefined?null:v)});
-  cv.addEventListener('pointerleave',()=>focusZone(m.id,null));
+  const zoneAt=e=>{const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/r.width*m.sprite.w),y=Math.floor((e.clientY-r.top)/r.height*m.sprite.h);
+    const v=m._px[y*m.sprite.w+x];return v===255||v===undefined?null:v};
+  cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')focusZone(m.id,zoneAt(e))});
+  cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')focusZone(m.id,null)});
+  cv.addEventListener('click',e=>{const v=zoneAt(e);if(v==null){if(hlPin[m.id]!=null)pinZone(m.id,hlPin[m.id])}else pinZone(m.id,v)});
   const pr=el('div',{class:'portrait'});
   const zs=el('div',{class:'zones'});
-  m.rows.forEach((r,i)=>{const z=el('div',{class:'zc','data-i':i});z.onpointerenter=()=>focusZone(m.id,i);z.onpointerleave=()=>focusZone(m.id,null);zs.append(z)});
+  m.rows.forEach((r,i)=>{const z=el('div',{class:'zc','data-i':i});z.onpointerenter=e=>{if(e.pointerType==='mouse')focusZone(m.id,i)};z.onpointerleave=e=>{if(e.pointerType==='mouse')focusZone(m.id,null)};z.onclick=()=>pinZone(m.id,i);zs.append(z)});
   pr.append(zs);left.append(pr);
   const right=el('div',{class:'side'});
   if(m.alt){const AL=ALT[m.id][lang];const a=el('div',{class:'alt'});const g=el('div',{class:'seg',role:'group','aria-label':T.state});
@@ -828,7 +832,7 @@ function render(){
   $('brkkey').innerHTML=`<span><span class="brk">✦</span>${T.brk}</span><span><span class="brk">✂</span>${T.cut}</span>`;
   buildMetric();legend();J.innerHTML='';G.innerHTML='';
   [...DATA].sort((a,b)=>MN(a).localeCompare(MN(b),LOCALE[lang])).forEach(m=>{J.append(el('a',{href:'#m'+m.id},MN(m)));G.append(card(m))});
-  DATA.forEach(syncPanel);hlZone={};paintAll();
+  DATA.forEach(syncPanel);hlZone={};hlPin={};paintAll();
 }
 const LS=document.getElementById('lang');
 Object.entries(LANGS).forEach(([k,v])=>{const o=el('option',{value:k},v);if(k===lang)o.selected=true;LS.append(o)});
